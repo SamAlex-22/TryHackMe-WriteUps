@@ -103,3 +103,14 @@ So — this isn't a dead end on its own, it's actually confirming the privilege 
 
 <img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/1eef6248-e902-4aca-9f70-0046817c37b7" />
 
+
+
+<img width="1072" height="256" alt="image" src="https://github.com/user-attachments/assets/d541e4ea-82df-4baf-a9f7-6f431c0b4064" />
+
+
+
+<img width="1356" height="251" alt="image" src="https://github.com/user-attachments/assets/9ce0f99b-f79d-41f2-ae48-5b097c708113" />
+
+
+
+<img width="821" height="103" alt="image" src="https://github.com/user-attachments/assets/f36898cd-7de3-4cd7-bec2-1ec6a1efe372" />
