@@ -1,4 +1,7 @@
+<img width="1422" height="310" alt="image" src="https://github.com/user-attachments/assets/9d3205b1-30f7-45fa-9187-54f8a0fa4849" />
 
+
+Enumeration using nmap and dirsearch
 
 <img width="1375" height="480" alt="Screenshot 2026-11-26 at 11 18 20 PM" src="https://github.com/user-attachments/assets/8f02ef58-b90c-4ac2-bd30-a612b15def56" />
 
