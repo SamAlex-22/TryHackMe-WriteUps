@@ -98,6 +98,10 @@ Both Get-MpComputerStatus and Get-MpPreference work by querying WMI/CIM (Windows
 
 So — this isn't a dead end on its own, it's actually confirming the privilege picture you've been building: Jareth is low-privileged across the board (no admin SMB shares, now no WMI access either). This is useful context for later privesc.
 
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/b2315154-00b3-42d6-b3f2-4c0890b0f2e6" />
+
+Winpeas just lead me to a dead end ,no useful findings for me 
+
 On manual enumeration ,found the recycle bin is accessible ,checked the files deleted by the user by retrieving the SID of the user 
 
 > gci -Force
