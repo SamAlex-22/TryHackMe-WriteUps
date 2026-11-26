@@ -79,6 +79,27 @@ Get-Content "C:\Users\Jareth\Desktop\user.txt"
 
 <img width="1325" height="404" alt="image" src="https://github.com/user-attachments/assets/751a76ad-6f82-4619-8088-3381615b5b58" />
 
+even if THM labs are usually more permissive. Let's reason through it rather than just hoping for the best.
+
+Check first — don't assume either way
+Get-MpComputerStatus
+
+This tells you if Windows Defender (the built-in AV) is active, and what its real-time protection status is. Also check:
+
+Get-MpPreference | Select-Object DisableRealtimeMonitoring, ExclusionPath, ExclusionExtension
+
+Interesting side note: that last one — ExclusionPath/ExclusionExtension — sometimes reveals AV exclusions that an admin configured, which can literally tell you a safe folder to drop tools in without triggering detection. Worth checking regardless of whether AV is on.
 
 
+<img width="1413" height="361" alt="image" src="https://github.com/user-attachments/assets/fb904eb4-7786-48ca-bd26-be93c83c707c" />
+
+
+Both Get-MpComputerStatus and Get-MpPreference work by querying WMI/CIM (Windows' management/instrumentation layer) under the hood. "Cannot connect to CIM server. Access denied" means Jareth doesn't have permission to query WMI for this specific class of info — this is a standard Windows permission boundary, consistent with everything else you've learned about this account: it's a non-admin, restricted user. Querying Defender's live status via WMI typically requires admin rights.
+
+So — this isn't a dead end on its own, it's actually confirming the privilege picture you've been building: Jareth is low-privileged across the board (no admin SMB shares, now no WMI access either). This is useful context for later privesc.
+
+
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/763321fe-b4d3-4901-a077-b38d51996c3d" />
+
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/1eef6248-e902-4aca-9f70-0046817c37b7" />
 
