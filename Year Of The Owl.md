@@ -98,16 +98,34 @@ Both Get-MpComputerStatus and Get-MpPreference work by querying WMI/CIM (Windows
 
 So — this isn't a dead end on its own, it's actually confirming the privilege picture you've been building: Jareth is low-privileged across the board (no admin SMB shares, now no WMI access either). This is useful context for later privesc.
 
+On manual enumeration ,found the recycle bin is accessible ,checked the files deleted by the user by retrieving the SID of the user 
+
+> gci -Force
+
+> Get-LocalUser -Name $env:USERNAME | Select sid
 
 <img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/763321fe-b4d3-4901-a077-b38d51996c3d" />
 
+JACKPOT ! We got the two major file 
+
+Sam.bak - Stores user and group hashes but encrypted
+System.bak - Hive:Contains certain things ,one is the bootkey(syskey), a machine-specific secret generated at install time, used to encrypt the SAM hashes.
+
+So the relationship is: SAM = the locked box, SYSTEM = the key to that box. Neither file alone gives you anything usable — you need both together. That's exactly why tools like secretsdump.py require you to supply both files: it uses SYSTEM to derive the boot key, uses that to decrypt SAM's contents, and outputs the resulting plaintext NTLM hashes for every local account.
+
+This is also why these files are normally locked/inaccessible while Windows is running (the OS has them open continuously) — the only reason you could get them here is because stale backup copies were left behind and deleted into the Recycle Bin, bypassing the usual "file is in use" protection entirely. That's the actual vulnerability/misconfiguration this room was testing
 <img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/1eef6248-e902-4aca-9f70-0046817c37b7" />
 
+Let's crack it by a tool impacket-secretsdump
+
+> impacket-secretsdump -sam sam.bak -system system.bak local
 
 
 <img width="1072" height="256" alt="image" src="https://github.com/user-attachments/assets/d541e4ea-82df-4baf-a9f7-6f431c0b4064" />
 
+Now time for pass the hash attack using evil-winrm 
 
+> evil-winrm -u Administrator -H 6bc99ede9edcfecf9662fb0c0ddcfa7a -i 10.49.143.160
 
 <img width="1356" height="251" alt="image" src="https://github.com/user-attachments/assets/9ce0f99b-f79d-41f2-ae48-5b097c708113" />
 
