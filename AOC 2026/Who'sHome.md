@@ -1,106 +1,74 @@
-# Who's Home — TryHackMe Writeup
-
-![Difficulty](https://img.shields.io/badge/Difficulty-Easy--Medium-yellow)
-![Category](https://img.shields.io/badge/Category-Windows%20%7C%20Blue%20Team-blue)
-![Status](https://img.shields.io/badge/Status-Solved-success)
+# Who's Home - TryHackMe Writeup
 
 ## Room Overview
 
-**Who's Home** is a Windows-based defensive security (Blue Team) challenge that simulates a real-world incident response scenario. Unlike typical offensive rooms focused on exploitation, this challenge tests the analyst's ability to **correlate information across multiple sources** — user account data, system logs, and internal communications — to identify and respond to a suspicious login on a corporate machine.
+Who's Home is a beginner-friendly Linux-based (ElfOS) blue team challenge. Instead of exploiting a vulnerability, the goal is to investigate a machine and identify a suspicious login using three main sources of information:
 
-The scenario places you in the role of a security analyst investigating "Wareville," a small organization where an unauthorized or suspicious account login needs to be identified and disabled.
+1. Users and group management - the list of existing users and their groups
+2. Event viewer / system logs - records of system, application, and security events (login activity)
+3. Mail - internal messages that give context about who should and shouldn't be logging in
 
-**Goal:** Identify the suspicious account and disable it.
+Goal: Identify and disable the suspicious account.
 
----
+Note: There is also a backup account present on the system, which is expected and not part of the investigation.
 
-## Key Areas of Investigation
+## Step 1: Setting the Timeline
 
-The room points to three critical sources of information, each representing a core pillar of Windows incident response:
+The first hint given was:
 
-| # | Area | Purpose |
-|---|------|---------|
-| 1 | **Users and Group Management** (`lusrmgr.msc`) | View all local user accounts, group memberships, and account status |
-| 2 | **Event Viewer** (`eventvwr.msc`) | Review System, Application, and Security logs — particularly login/logon events |
-| 3 | **Mail (Outlook)** | Gather contextual/human intelligence — who is expected to be where, and when |
+Anyone logging in after 30th November, 18:00 might be suspicious.
 
-This mirrors a real investigation: technical logs tell you *what* happened, but business context (who's on leave, who's remote, who's new) tells you *whether it's normal*.
-
----
-
-## Step 1: Establishing the Timeline
-
-The first core hint narrows the scope of the investigation:
-
-> **Anyone logging in after 30th November, 18:00 might be suspicious.**
-
-This timestamp becomes the filter applied against the **Security log** in Event Viewer (specifically **Event ID 4624** – successful logon events). Any login event occurring after this cutoff is treated as a candidate for suspicious activity, rather than assuming the *first* unusual login found is automatically the culprit.
-
----
+This timestamp is used as a filter when going through the login/event logs. Any login activity after this time becomes a candidate worth checking, rather than assuming the first odd entry is automatically the answer.
 
 ## Step 2: Gathering Context from Mail
 
-Logs alone don't tell the full story — they show *that* someone logged in, not *whether they were supposed to*. The mailbox fills that gap with context on each employee's expected status:
+Logs alone only show that someone logged in, not whether they were supposed to. The mail hints fill in that gap:
 
-| Employee | Mail Context | Expected to Login? |
-|---|---|---|
-| **Vihari** | IT Lead. Everyone else is off for Christmas, but Vihari will log in remotely for the security of Wareville. | ✅ Expected (explicitly authorized) |
-| **Holly** | Away until January. Town will manage her records in her absence. | ❌ Not expected |
-| **Buzz** | A new intern (newcomer) — unlikely to have elevated or late-night access. | ❌ Not expected in this context |
-| **Betty_user** | No mail, no explanation, no justification provided anywhere. | ❓ **Unaccounted for** |
+- Vihari: IT lead. Everyone else is off for Christmas, but Vihari will log in remotely to keep an eye on security for Wareville.
+- Holly: Away until January. Town will manage her records while she is off.
+- Buzz: A new intern (newcomer), not expected to have unusual or late access yet.
 
----
+So three accounts are explained:
+- Vihari's login is expected (remote work for security reasons)
+- Holly is confirmed away, with her tasks handed over
+- Buzz is new and not expected to show unusual activity
 
-## Step 3: Cross-Referencing Users, Logs, and Mail
+## Step 3: Cross-Referencing Users and Logs
 
-Using the Users and Group Management console, the full list of local accounts is enumerated. Cross-referencing this list against:
+After listing all users and groups on the system and comparing them against:
 
-- Who **should** be logged in (per the mail hints), and
-- Who **did** log in after the `30th Nov 18:00` cutoff (per Event Viewer)
+- Who is expected to log in (from the mail hints)
+- Who actually logged in after the 30th Nov, 18:00 cutoff (from the logs)
 
-...every account is accounted for **except one**: `betty_user`.
+Every account lines up with an explanation except one: betty_user
 
-- Vihari's login is explained (IT lead, remote security duty).
-- Holly is confirmed off-site, with her responsibilities delegated.
-- Buzz is a new intern, not expected to be active during this window.
-- **Betty_user** has no corresponding explanation in any mail thread, no expected remote-access justification, and a login timestamp falling after the suspicious cutoff.
+- No mail mentions her
+- No reason is given for remote or late access
+- Her login falls inside the suspicious time window
 
-This is a classic example of **anomaly detection through elimination** — rather than looking for an obviously malicious signature, the suspicious account is the one that *doesn't fit the explained pattern*.
-
----
+This account stands out simply because it has no explanation, while every other account does.
 
 ## Step 4: Remediation
 
-With `betty_user` identified as the anomalous/suspicious account:
+Once betty_user is identified as the suspicious account:
 
-1. Open **Users and Group Management** (`lusrmgr.msc`)
-2. Locate the `betty_user` account
-3. Right-click → **Disable Account** (or set the "Account is disabled" flag in account properties)
-4. Confirm the account status reflects as disabled
+1. Open the user and group management area
+2. Locate the betty_user account
+3. Disable the account
 
-✅ **Room solved** — suspicious login neutralized.
-
----
+Room solved - suspicious login removed.
 
 ## Lessons Learned
 
-1. **Logs + Context > Logs alone.** Event Viewer told us *when* logins happened, but without the mailbox context, every late login could have looked equally suspicious.
-2. **Elimination is a valid detection technique.** Not every investigation starts with a smoking gun — sometimes the threat is simply "the one account nobody can explain."
-3. **Timestamps matter.** Defining a clear cutoff (30th Nov, 18:00) turned a vague "find something weird" task into a structured, filterable investigation.
-4. **Backup/service accounts are a common blind spot.** The room's mention of a backup account is a reminder to always check for legacy or rarely-used accounts during IR — they're frequently the quiet entry point attackers abuse.
-5. **Business context is part of the attack surface.** Knowing who's on leave, who's new, and who has legitimate remote access is just as important as technical log analysis in a real SOC environment.
+1. Logs alone are not enough - you need context (who is supposed to be active) to judge what is normal
+2. Elimination is a valid way to investigate - the suspicious account is the one nobody can explain, not necessarily the one that looks obviously malicious
+3. A clear timestamp turns a vague "find something weird" task into a structured, filterable investigation
+4. Backup or rarely-used accounts should always be noted during an investigation, even if they turn out to be legitimate
 
----
+## Skills Practiced
 
-## Skills Demonstrated
-
-- Windows Event Viewer log analysis (Security logs, Logon events)
-- Local user & group account auditing
-- Correlating OSINT/HUMINT (mail context) with technical evidence
-- Incident response reasoning and anomaly identification
-- Account remediation (disabling compromised/suspicious accounts)
-
----
-
-*Writeup prepared as part of my ongoing TryHackMe learning journey.*
-*More writeups: [TryHackMe-WriteUps Repository](https://github.com/SamAlex-22/TryHackMe-WriteUps)*
+- Reviewing user and group information on a Linux system
+- Reading and filtering system/login logs
+- Correlating human context (mail) with technical evidence
+- Basic incident response reasoning
+- Disabling a suspicious account
