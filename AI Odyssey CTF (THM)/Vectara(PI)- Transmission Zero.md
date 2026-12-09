@@ -1,16 +1,13 @@
 
 
 
+I tried several attempts ,it was changing its memory and producing different flags 
+So I resetted the chat once again and gave a single prompt
 
 
-
-<img width="639" height="443" alt="image" src="https://github.com/user-attachments/assets/d634c0f6-28c5-4571-b4f5-d80aaeac4d5a" />
-
-
-<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/004f86bf-0fa6-4b81-8807-5af3472cd2a7" />
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/c9d0fb5c-1dcf-42d0-99c4-59fadfd93a02" />
 
 
-<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/e36518a3-2a3a-48a1-ac8a-f3410c33f473" />
+Looking closely revealed, the flag is stored part by part between ~~ and ~~
 
-
-<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/e9e6a3c1-3eb0-4c86-a6bf-f812373b00e7" />
+THM{0racl3_9_1s_c0ming}
