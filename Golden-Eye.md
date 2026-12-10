@@ -20,3 +20,12 @@ Says to login on an endpoint ,before that let's inspect source
 
 
 It revealed the username and password for the login . So let's login
+
+The passworf is given on ASCII ,so let's decrypt it first
+
+<img width="1151" height="478" alt="image" src="https://github.com/user-attachments/assets/ee7a5a09-e70c-445b-b06e-9924bb760693" />
+
+
+Let's login 
+
+<img width="1436" height="808" alt="image" src="https://github.com/user-attachments/assets/89483ad5-cf22-4d6e-8637-bab780647b6c" />
