@@ -70,4 +70,18 @@ I logged in using the given credentials
 
 <img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/d5602fd0-2933-4b8f-a3a6-cb119fe12e5b" />
 
+There was a calendar file and text file 
+The calendar file had no special meta data ,but the text file had said to look for directory image 
+
+<img width="1207" height="511" alt="image" src="https://github.com/user-attachments/assets/f2435104-096c-41b1-bc52-694bfd41e4a1" />
+
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/5bbf8709-7ce0-4d99-8a99-371aaab1d60c" />
+
+<img width="1077" height="212" alt="image" src="https://github.com/user-attachments/assets/d6a735ec-56c2-4ec6-ad23-34f9aa50a425" />
+
+found the admin password on the secret directory ,by extracting the meta data 
+
+
+<img width="562" height="762" alt="image" src="https://github.com/user-attachments/assets/2169d4fc-0f2f-43f5-842f-2047f96b80a2" />
+
 
