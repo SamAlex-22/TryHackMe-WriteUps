@@ -29,3 +29,45 @@ The passworf is given on ASCII ,so let's decrypt it first
 Let's login 
 
 <img width="1436" height="808" alt="image" src="https://github.com/user-attachments/assets/89483ad5-cf22-4d6e-8637-bab780647b6c" />
+
+The challenge next suggests us to Login on another protocol 
+
+There is no auth available on the SMTP 
+So we try to login on the pop3 on port 55007
+Looks, like it has another password 
+CHallenge suggests to bruteforce using hydra
+
+<img width="1431" height="301" alt="image" src="https://github.com/user-attachments/assets/9eaff138-192d-413a-b548-3a92077eaeaa" />
+
+Let's login and read the messages
+
+<img width="676" height="298" alt="image" src="https://github.com/user-attachments/assets/91b8e34e-833e-4ec4-8773-4e46a865e162" />
+
+USER <username> 
+PASS <password>
+LIST -> ro list the list of emails
+RETR <number>
+
+By this we can read the mails of boris
+
+<img width="683" height="254" alt="image" src="https://github.com/user-attachments/assets/4d14b1d5-6930-4668-9896-cb67e3a10f01" />
+
+The challenge suggests cracking password od other users 
+By inspeacting source of the webpage 
+The qualified operators are 
+
+Boris and Natalya
+
+So , I attempt to crack Natalya's password
+
+<img width="1440" height="259" alt="image" src="https://github.com/user-attachments/assets/65f8c8b1-ff8c-4676-9f4b-eb00381518f5" />
+
+Once cracked, I read her email ,it said about the secret portal and also gave the credentials to access it
+
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/6c5edc08-a5d0-4bd3-b2d8-580427252f9c" />
+
+I logged in using the given credentials
+
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/d5602fd0-2933-4b8f-a3a6-cb119fe12e5b" />
+
+
